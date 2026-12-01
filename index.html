@@ -123,6 +123,8 @@
   }
   .timeline time { color: var(--muted); font-variant-numeric: tabular-nums; }
   .timeline p { margin: 0.15rem 0 0; }
+  .work { margin: 0.4rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+  .work li { padding: 0.15rem 0; }
 
   .projects { list-style: none; margin: 0; padding: 0; }
   .projects li { padding: 1rem 0; border-top: 1px solid var(--line); }
@@ -154,7 +156,7 @@
     </figure>
     <div>
       <h1>Chawanakorn Sangsavang</h1>
-      <p class="lede">AI engineer in Bangkok. I build AI-powered backend services and like turning ideas into products people can use.</p>
+      <p class="lede">AI engineer in Bangkok. I build production LLM systems: agentic RAG backends, guardrails for enterprise AI, and LLM services in Thai and English.</p>
       <div class="actions">
         <a class="btn primary" href="mailto:chawanakornname@gmail.com">Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/chawanakorn-sangsavang-614708288">LinkedIn</a>
@@ -168,10 +170,22 @@
     <h2 id="exp">Experience and education</h2>
     <ol class="timeline" reversed>
       <li>
-        <time>2025 – now</time>
+        <time>Jun 2025 – now</time>
         <div>
           <h3>AI Engineer, Maholan Co., Ltd.</h3>
-          <p class="muted">Building AI-powered backend services.</p>
+          <ul class="work">
+            <li>Main contributor to an enterprise agentic RAG chat backend: question routing, a tool-calling agent and streamed answers with citations (Python, FastAPI, NATS, Qdrant, vLLM).</li>
+            <li>Built the governance layer for LLM chat: access control inside retrieval, configurable guardrails, per-organization model access and spend limits.</li>
+            <li>Main author of LLM services for an analytics platform in Thai and English: text-to-SQL, RAG chatbot, trend reports, document analysis, Thai text-to-speech and OCR.</li>
+            <li>Set up Jenkins CI/CD with Docker and a Playwright end-to-end test suite.</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <time>Jan – Jun 2025</time>
+        <div>
+          <h3>Backend Developer, Bluebik Vulcan</h3>
+          <p class="muted">Developed backend services with Java and Spring Boot.</p>
         </div>
       </li>
       <li>
@@ -228,7 +242,7 @@
 
   <section aria-labelledby="skills">
     <h2 id="skills">Skills</h2>
-    <p>Python, JavaScript, Node.js, Express, React, SQL, C#, HTML and CSS, Git, OpenCV.</p>
+    <p>LLMs and RAG, Python, FastAPI, Qdrant, vLLM, NATS, Docker, Jenkins, Java, Spring Boot, JavaScript, Node.js, React, SQL, Playwright, Git, OpenCV.</p>
     <p class="muted">Courses on FutureSkill: React components and JSX, JavaScript for frontend developers, computer vision systems with OpenCV.</p>
   </section>
 
