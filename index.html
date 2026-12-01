@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chawanakorn Sangsavang — AI Engineer</title>
+<meta name="description" content="AI Engineer in Bangkok building AI-powered backend services. Python, Node.js, React, OpenCV.">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF2EF;
+    --ink: #14201C;
+    --muted: #56665F;
+    --line: #CBD5CF;
+    --link: #0B6E4F;
+    --box: #E8317A;
+    --box-ink: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121A17;
+      --ink: #E4ECE7;
+      --muted: #93A59C;
+      --line: #2C3934;
+      --link: #5FD3A6;
+      --box: #FF5C9A;
+      --box-ink: #121A17;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 1.0625rem/1.6 "IBM Plex Sans", system-ui, sans-serif;
+  }
+  a { color: var(--link); text-underline-offset: 0.2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--box); outline-offset: 3px; }
+
+  .page { max-width: 60rem; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+    margin-bottom: 5rem;
+  }
+  .shot { position: relative; margin: 0; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 4px; }
+  /* Detection box drawn over the face, like a model's output */
+  .det {
+    position: absolute;
+    left: 29%; top: 12%; width: 29%; height: 28%;
+  }
+  .det::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--box);
+    animation: draw 0.7s 0.3s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .det span {
+    position: absolute;
+    left: 0; bottom: 100%;
+    padding: 0.1rem 0.4rem;
+    background: var(--box);
+    color: var(--box-ink);
+    font: 500 0.75rem/1.4 "IBM Plex Mono", monospace;
+    white-space: nowrap;
+    animation: fade 0.3s 0.9s both;
+  }
+  @keyframes draw { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .det::before, .det span { animation: none; } }
+
+  h1 {
+    font: 800 clamp(2.5rem, 6vw, 4.25rem)/1 "Bricolage Grotesque", sans-serif;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.25rem;
+  }
+  .lede { font-size: 1.25rem; margin: 0 0 1.75rem; max-width: 34em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+  .btn {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn.primary { background: var(--ink); color: var(--bg); }
+  .btn.primary:hover { background: transparent; color: var(--ink); }
+  .open { color: var(--muted); margin: 0; }
+
+  /* Sections */
+  section { max-width: 42rem; margin-bottom: 4rem; }
+  h2 {
+    font: 600 1.5rem/1.2 "Bricolage Grotesque", sans-serif;
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 { font-size: 1.0625rem; font-weight: 500; margin: 0; }
+  p { margin: 0 0 1rem; }
+  .muted { color: var(--muted); }
+
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    padding: 0.75rem 0;
+  }
+  .timeline time { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .timeline p { margin: 0.15rem 0 0; }
+
+  .projects { list-style: none; margin: 0; padding: 0; }
+  .projects li { padding: 1rem 0; border-top: 1px solid var(--line); }
+  .projects li:first-child { border-top: 0; padding-top: 0; }
+  .projects p { margin: 0.25rem 0; }
+  .projects .tech { color: var(--muted); font-size: 0.9375rem; }
+  .projects .links a { margin-right: 1rem; font-size: 0.9375rem; }
+
+  .contact { list-style: none; margin: 0; padding: 0; }
+  .contact li { padding: 0.25rem 0; }
+
+  footer { color: var(--muted); font-size: 0.875rem; }
+
+  @media (max-width: 44rem) {
+    .page { padding: 2.5rem 1rem 4rem; }
+    .hero { grid-template-columns: 1fr; gap: 2rem; margin-bottom: 3.5rem; }
+    .shot { max-width: 16rem; }
+    .timeline li { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="hero">
+    <figure class="shot">
+      <img src="profile.jpg" width="928" height="928" alt="Portrait of Chawanakorn Sangsavang">
+      <div class="det" aria-hidden="true"><span>ai_engineer 0.97</span></div>
+    </figure>
+    <div>
+      <h1>Chawanakorn Sangsavang</h1>
+      <p class="lede">AI engineer in Bangkok. I build AI-powered backend services and like turning ideas into products people can use.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:chawanakornname@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/chawanakorn-sangsavang-614708288">LinkedIn</a>
+        <a class="btn" href="https://github.com/NAMEMYZ">GitHub</a>
+      </div>
+      <p class="open">Open to software, backend, full stack, ML and AI engineering roles.</p>
+    </div>
+  </header>
+
+  <section aria-labelledby="exp">
+    <h2 id="exp">Experience and education</h2>
+    <ol class="timeline" reversed>
+      <li>
+        <time>2025 – now</time>
+        <div>
+          <h3>AI Engineer, Maholan Co., Ltd.</h3>
+          <p class="muted">Building AI-powered backend services.</p>
+        </div>
+      </li>
+      <li>
+        <time>2022 – 2026</time>
+        <div>
+          <h3>B.Eng. Computer Engineering and Artificial Intelligence</h3>
+          <p class="muted">Panyapiwat Institute of Management, GPAX 3.60</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="work">
+    <h2 id="work">Projects</h2>
+    <ul class="projects">
+      <li>
+        <h3>Claude auto-pause (open source contribution)</h3>
+        <p>A Claude Code plugin that stops before the usage limit and saves a handoff note. My merged pull request fixed Windows drive paths being treated as outside the project and lifted the pause once the usage window resets.</p>
+        <p class="tech">TypeScript, Claude Code hooks</p>
+        <p class="links"><a href="https://github.com/k45sle/Claude-auto-pause/pull/2">Pull request</a><a href="https://github.com/k45sle/Claude-auto-pause">Project</a></p>
+      </li>
+      <li>
+        <h3>Product catalog</h3>
+        <p>Web app for browsing products with search, a price filter and a REST API for create, update and delete.</p>
+        <p class="tech">Node.js, Express, EJS, MongoDB</p>
+        <p class="links"><a href="https://github.com/NAMEMYZ/Project-EJS-and-MongoDB">Code</a></p>
+      </li>
+      <li>
+        <h3>Secrets</h3>
+        <p>Register and log in to see a private page. Passwords are encrypted in the database and credentials live in environment variables.</p>
+        <p class="tech">Node.js, Express, EJS, MongoDB, mongoose-encryption</p>
+        <p class="links"><a href="https://github.com/NAMEMYZ/Secrets">Code</a></p>
+      </li>
+      <li>
+        <h3>Snake with a bot</h3>
+        <p>Desktop Snake game with a randomly moving bot to avoid, plus my own linked list and array list implementations.</p>
+        <p class="tech">C#, Windows Forms</p>
+        <p class="links"><a href="https://github.com/NAMEMYZ/Project-Snake-Game">Code</a></p>
+      </li>
+      <li>
+        <h3>Drum kit</h3>
+        <p>Play drums in the browser with the mouse or the W A S D J K L keys.</p>
+        <p class="tech">HTML, CSS, JavaScript</p>
+        <p class="links"><a href="https://namemyz.github.io/DRUM-KIT/">Try it</a><a href="https://github.com/NAMEMYZ/DRUM-KIT">Code</a></p>
+      </li>
+      <li>
+        <h3>FW Bar landing page</h3>
+        <p>Team project: a responsive landing page for a fictional drinks delivery app.</p>
+        <p class="tech">HTML, CSS, Bootstrap</p>
+        <p class="links"><a href="https://namemyz.github.io/project_landing_page/">See it</a><a href="https://github.com/NAMEMYZ/project_landing_page">Code</a></p>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="skills">
+    <h2 id="skills">Skills</h2>
+    <p>Python, JavaScript, Node.js, Express, React, SQL, C#, HTML and CSS, Git, OpenCV.</p>
+    <p class="muted">Courses on FutureSkill: React components and JSX, JavaScript for frontend developers, computer vision systems with OpenCV.</p>
+  </section>
+
+  <section aria-labelledby="contact">
+    <h2 id="contact">Contact</h2>
+    <ul class="contact">
+      <li><a href="mailto:chawanakornname@gmail.com">chawanakornname@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/chawanakorn-sangsavang-614708288">LinkedIn</a></li>
+      <li><a href="https://github.com/NAMEMYZ">GitHub</a></li>
+    </ul>
+  </section>
+
+  <footer>© 2026 Chawanakorn Sangsavang</footer>
+</main>
+</body>
+</html>
